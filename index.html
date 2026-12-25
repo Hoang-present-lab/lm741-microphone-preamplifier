@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM741 microphone preamplifier</title>
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<main class="deck"><div class="stage">
+
+<section class="slide s-title" data-title="LM741 microphone preamplifier">
+  <div class="title-text">
+    <h1>LM741 microphone preamplifier</h1>
+    <p class="lead">It makes a 10 mV microphone signal 100 times larger. This project asks where that stops being true.</p>
+    <p class="who">[Team member names]<br>[Course name and ID]</p>
+  </div>
+  <div class="chart" id="hero"></div>
+  <aside class="notes">
+    <p>Good morning. Our project is about a small amplifier for a microphone. It is built around one LM741, a classic operational amplifier, or op-amp for short.</p>
+    <p>Look at the picture. Both lines use the same voltage scale. The big wave is the output of the amplifier, one volt at its peak. The line that looks almost flat is the microphone signal, only ten millivolts. The amplifier makes it one hundred times larger. This works for a small signal at a middle frequency. We want to know when it stops working.</p>
+    <p class="src">Supplied results, Baseline row: 10 mV input, 1.00 V output, gain 100.5. Both values are peak voltages.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Objective">
+  <h2>Three questions about one small amplifier</h2>
+  <ol class="asks">
+    <li><p>Does the gain match its resistors?</p><p class="soft">On paper they give a gain of 101.</p></li>
+    <li><p>Which frequencies pass?</p><p class="soft">Human hearing goes from about 20 Hz to 20 kHz.</p></li>
+    <li><p>How much can it deliver to a speaker?</p><p class="soft">The circuit diagram shows a speaker of about 5 W.</p></li>
+  </ol>
+  <aside class="notes">
+    <p>We asked three questions. First, does the gain match the resistors? Gain means how many times larger the output is than the input. Two resistors should set it to one hundred and one.</p>
+    <p>Second, which frequencies pass? Low notes and high notes may come out weaker than the middle. For comparison, people hear from about twenty hertz to twenty kilohertz.</p>
+    <p>Third, how much can the circuit deliver to a speaker? The diagram shows a speaker of about five watts, so that is the figure to compare with. The conclusion answers these three questions in the same order.</p>
+    <p class="src">The values 100 kΩ, 1 kΩ and about 5 W are printed in the supplied circuit diagram.</p>
+  </aside>
+</section>
+
+<section class="slide s-overview" data-title="Circuit architecture">
+  <h2>There is no power stage before the speaker</h2>
+  <div class="overview">
+    <div class="scrollx figure">
+      <svg class="circuit plain" role="img" aria-label="Circuit: microphone, R3, C1 and R4 on the left, LM741 op-amp with R1 and R2 in the middle, pot and speaker on the right" xmlns="http://www.w3.org/2000/svg" viewBox="28 14 1300 744"><path class="wire" data-net="mic" d="M217 357H352M268 250V357"/><path class="wire" data-net="gndmic" d="M217 384H268V737"/><path class="wire" data-net="inp" d="M377 357H730M485 357V516"/><path class="wire" data-net="gndr4" d="M485 580V737"/><path class="wire" data-net="inn" d="M730 411H621V597M621 547H753"/><path class="wire" data-net="gndr1" d="M621 661V737"/><path class="wire" data-net="out" d="M838 383H1106M974 383V547H817"/><path class="wire" data-net="spk" d="M1135 437V553"/><path class="wire" data-net="gndspk" d="M1135 595V737"/><path class="wire" data-net="bias" d="M268 85V190"/><g class="junction"><circle class="dot" cx="268" cy="357" r="6"/><circle class="dot" cx="485" cy="357" r="6"/><circle class="dot" cx="621" cy="547" r="6"/><circle class="dot" cx="974" cy="383" r="6"/><circle class="dot" cx="1081" cy="383" r="6"/></g><g class="part" data-part="mic"><rect class="hit" x="20" y="326" width="206" height="140" rx="10"/><circle class="sym" cx="190" cy="371" r="28"/><path class="sym thick" d="M161 342V400"/><path class="sym" d="M175 371H185M185 358V384M195 358V384M195 371H205"/><text class="val" x="112" y="446" text-anchor="middle">Microphone</text></g><g class="part" data-part="r3"><rect class="hit" x="240" y="182" width="156" height="72" rx="10"/><path class="sym" d="M268.0 190.0L279.0 200.0L257.0 210.0L279.0 220.0L257.0 230.0L279.0 240.0L268.0 250.0"/><text class="ref" x="292" y="211" text-anchor="start">R3</text><text class="val" x="292" y="245" text-anchor="start">4.7 kΩ</text></g><g class="part" data-part="c1"><rect class="hit" x="310" y="260" width="108" height="130" rx="10"/><path class="sym plate" d="M358 334V380M371 334V380"/><path class="fine" d="M343 346V356M338 351H348"/><text class="ref" x="364" y="287" text-anchor="middle">C1</text><text class="val" x="364" y="320" text-anchor="middle">0.1 µF</text></g><g class="part" data-part="r4"><rect class="hit" x="344" y="508" width="164" height="80" rx="10"/><path class="sym" d="M485.0 516.0L496.0 526.7L474.0 537.3L496.0 548.0L474.0 558.7L496.0 569.3L485.0 580.0"/><text class="ref" x="460" y="542" text-anchor="end">R4</text><text class="val" x="460" y="576" text-anchor="end">100 kΩ</text></g><g class="part" data-part="u1"><rect class="hit" x="700" y="264" width="246" height="240" rx="10"/><path class="sym body" d="M730 329V438L838 383Z"/><path class="sym" d="M738 357H750M744 351V363M738 411H750"/><path class="sym" d="M784 356V329M784 411V439"/><circle class="sym" cx="784" cy="316" r="13"/><path class="sym" d="M778 316H790M784 310V322"/><circle class="sym" cx="784" cy="452" r="13"/><path class="sym" d="M778 452H790"/><text class="val" x="784" y="292" text-anchor="middle">+9 V</text><text class="val" x="784" y="495" text-anchor="middle">−9 V</text><text class="val" x="846" y="440" text-anchor="start">LM741</text></g><g class="part" data-part="r2"><rect class="hit" x="696" y="520" width="180" height="84" rx="10"/><path class="sym" d="M753.0 547.0L763.7 558.0L774.3 536.0L785.0 558.0L795.7 536.0L806.3 558.0L817.0 547.0"/><text class="val" x="785" y="592" text-anchor="middle">R2 100 kΩ</text></g><g class="part" data-part="r1"><rect class="hit" x="594" y="608" width="132" height="72" rx="10"/><path class="sym" d="M621.0 597.0L632.0 607.7L610.0 618.3L632.0 629.0L610.0 639.7L632.0 650.3L621.0 661.0"/><text class="ref" x="645" y="634" text-anchor="start">R1</text><text class="val" x="645" y="668" text-anchor="start">1 kΩ</text></g><g class="part" data-part="pot"><rect class="hit" x="1092" y="282" width="170" height="164" rx="10"/><path class="sym" d="M1135.0 333.0L1147.0 346.0L1123.0 359.0L1147.0 372.0L1123.0 385.0L1147.0 398.0L1123.0 411.0L1147.0 424.0L1135.0 437.0"/><path class="sym" d="M1135 300V333"/><path class="sym body" d="M1106 371L1123 384L1106 397Z"/><circle class="open" cx="1135" cy="295" r="5"/><text class="val" x="1163" y="378" text-anchor="start">10 kΩ</text><text class="ref" x="1163" y="412" text-anchor="start">pot</text></g><g class="part" data-part="spk"><rect class="hit" x="1108" y="510" width="216" height="128" rx="10"/><path class="sym" d="M1129 553H1162V595H1129ZM1162 553L1190 520V628L1162 595"/><text class="val" x="1204" y="566" text-anchor="start">Speaker</text><text class="ref" x="1204" y="600" text-anchor="start">~5 W</text></g><g class="part" data-part="bias"><circle class="sym" cx="268" cy="72" r="13"/><path class="sym" d="M262 72H274M268 66V78"/><text class="val" x="268" y="46" text-anchor="middle">+9 V</text></g><path class="sym" d="M246 737H290M255 744H281M263 751H273"/><path class="sym" d="M463 737H507M472 744H498M480 751H490"/><path class="sym" d="M599 737H643M608 744H634M616 751H626"/><path class="sym" d="M1113 737H1157M1122 744H1148M1130 751H1140"/></svg>
+      <img src="assets/circuit_diagram_original.jpg" alt="The supplied circuit diagram, with the same parts, values and connections as the drawing" hidden>
+    </div>
+    <button type="button" class="choice" id="original" aria-pressed="false">Supplied picture</button>
+    <ul class="under">
+      <li>Microphone, powered through R3</li><li>C1 blocks the DC&nbsp;voltage</li><li>R1 and R2 set the gain</li><li>The pot feeds the speaker</li>
+    </ul>
+  </div>
+  <aside class="notes">
+    <p>Read the circuit from left to right. The microphone gets its power through resistor R3. Capacitor C1 lets the changing sound signal through and blocks the constant voltage, which we call DC. R4 keeps the input of the op-amp near zero volts when there is no sound.</p>
+    <p>The triangle is the op-amp. R1 and R2 below it set the gain. The output goes through a potentiometer, or pot, which is an adjustable resistor, and then straight to the speaker. There is no power stage in between. This drawing is a clean copy. The button shows the picture that came with the project.</p>
+    <p class="src">Supplied circuit diagram. The drawing was traced from it wire by wire, with the same values.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Components and functions">
+  <h2>Two resistors set the gain</h2>
+  <div class="cols c-circuit">
+    <div class="fillbox scrollx"><svg class="circuit" xmlns="http://www.w3.org/2000/svg" viewBox="28 14 1300 744"><path class="wire" data-net="mic" d="M217 357H352M268 250V357"/><path class="wire" data-net="gndmic" d="M217 384H268V737"/><path class="wire" data-net="inp" d="M377 357H730M485 357V516"/><path class="wire" data-net="gndr4" d="M485 580V737"/><path class="wire" data-net="inn" d="M730 411H621V597M621 547H753"/><path class="wire" data-net="gndr1" d="M621 661V737"/><path class="wire" data-net="out" d="M838 383H1106M974 383V547H817"/><path class="wire" data-net="spk" d="M1135 437V553"/><path class="wire" data-net="gndspk" d="M1135 595V737"/><path class="wire" data-net="bias" d="M268 85V190"/><g class="junction"><circle class="dot" cx="268" cy="357" r="6"/><circle class="dot" cx="485" cy="357" r="6"/><circle class="dot" cx="621" cy="547" r="6"/><circle class="dot" cx="974" cy="383" r="6"/><circle class="dot" cx="1081" cy="383" r="6"/></g><g class="part" data-part="mic" tabindex="0" role="button" aria-label="Microphone"><rect class="hit" x="20" y="326" width="206" height="140" rx="10"/><circle class="sym" cx="190" cy="371" r="28"/><path class="sym thick" d="M161 342V400"/><path class="sym" d="M175 371H185M185 358V384M195 358V384M195 371H205"/><text class="val" x="112" y="446" text-anchor="middle">Microphone</text></g><g class="part" data-part="r3" tabindex="0" role="button" aria-label="Resistor R3, 4.7 kilohm"><rect class="hit" x="240" y="182" width="156" height="72" rx="10"/><path class="sym" d="M268.0 190.0L279.0 200.0L257.0 210.0L279.0 220.0L257.0 230.0L279.0 240.0L268.0 250.0"/><text class="ref" x="292" y="211" text-anchor="start">R3</text><text class="val" x="292" y="245" text-anchor="start">4.7 kΩ</text></g><g class="part" data-part="c1" tabindex="0" role="button" aria-label="Capacitor C1, 0.1 microfarad"><rect class="hit" x="310" y="260" width="108" height="130" rx="10"/><path class="sym plate" d="M358 334V380M371 334V380"/><path class="fine" d="M343 346V356M338 351H348"/><text class="ref" x="364" y="287" text-anchor="middle">C1</text><text class="val" x="364" y="320" text-anchor="middle">0.1 µF</text></g><g class="part" data-part="r4" tabindex="0" role="button" aria-label="Resistor R4, 100 kilohm"><rect class="hit" x="344" y="508" width="164" height="80" rx="10"/><path class="sym" d="M485.0 516.0L496.0 526.7L474.0 537.3L496.0 548.0L474.0 558.7L496.0 569.3L485.0 580.0"/><text class="ref" x="460" y="542" text-anchor="end">R4</text><text class="val" x="460" y="576" text-anchor="end">100 kΩ</text></g><g class="part" data-part="u1" tabindex="0" role="button" aria-label="Operational amplifier LM741"><rect class="hit" x="700" y="264" width="246" height="240" rx="10"/><path class="sym body" d="M730 329V438L838 383Z"/><path class="sym" d="M738 357H750M744 351V363M738 411H750"/><path class="sym" d="M784 356V329M784 411V439"/><circle class="sym" cx="784" cy="316" r="13"/><path class="sym" d="M778 316H790M784 310V322"/><circle class="sym" cx="784" cy="452" r="13"/><path class="sym" d="M778 452H790"/><text class="val" x="784" y="292" text-anchor="middle">+9 V</text><text class="val" x="784" y="495" text-anchor="middle">−9 V</text><text class="val" x="846" y="440" text-anchor="start">LM741</text></g><g class="part" data-part="r2" tabindex="0" role="button" aria-label="Feedback resistor R2, 100 kilohm"><rect class="hit" x="696" y="520" width="180" height="84" rx="10"/><path class="sym" d="M753.0 547.0L763.7 558.0L774.3 536.0L785.0 558.0L795.7 536.0L806.3 558.0L817.0 547.0"/><text class="val" x="785" y="592" text-anchor="middle">R2 100 kΩ</text></g><g class="part" data-part="r1" tabindex="0" role="button" aria-label="Resistor R1, 1 kilohm"><rect class="hit" x="594" y="608" width="132" height="72" rx="10"/><path class="sym" d="M621.0 597.0L632.0 607.7L610.0 618.3L632.0 629.0L610.0 639.7L632.0 650.3L621.0 661.0"/><text class="ref" x="645" y="634" text-anchor="start">R1</text><text class="val" x="645" y="668" text-anchor="start">1 kΩ</text></g><g class="part" data-part="pot" tabindex="0" role="button" aria-label="Potentiometer, 10 kilohm"><rect class="hit" x="1092" y="282" width="170" height="164" rx="10"/><path class="sym" d="M1135.0 333.0L1147.0 346.0L1123.0 359.0L1147.0 372.0L1123.0 385.0L1147.0 398.0L1123.0 411.0L1147.0 424.0L1135.0 437.0"/><path class="sym" d="M1135 300V333"/><path class="sym body" d="M1106 371L1123 384L1106 397Z"/><circle class="open" cx="1135" cy="295" r="5"/><text class="val" x="1163" y="378" text-anchor="start">10 kΩ</text><text class="ref" x="1163" y="412" text-anchor="start">pot</text></g><g class="part" data-part="spk" tabindex="0" role="button" aria-label="Loudspeaker, about 5 watts"><rect class="hit" x="1108" y="510" width="216" height="128" rx="10"/><path class="sym" d="M1129 553H1162V595H1129ZM1162 553L1190 520V628L1162 595"/><text class="val" x="1204" y="566" text-anchor="start">Speaker</text><text class="ref" x="1204" y="600" text-anchor="start">~5 W</text></g><g class="part" data-part="bias" tabindex="0" role="button" aria-label="Supply, plus 9 volts"><rect class="hit" x="208" y="16" width="120" height="78" rx="10"/><circle class="sym" cx="268" cy="72" r="13"/><path class="sym" d="M262 72H274M268 66V78"/><text class="val" x="268" y="46" text-anchor="middle">+9 V</text></g><path class="sym" d="M246 737H290M255 744H281M263 751H273"/><path class="sym" d="M463 737H507M472 744H498M480 751H490"/><path class="sym" d="M599 737H643M608 744H634M616 751H626"/><path class="sym" d="M1113 737H1157M1122 744H1148M1130 751H1140"/></svg></div>
+    <div class="part-info" aria-live="polite">
+      <h3 id="p-name">Op-amp U1</h3>
+      <p class="num mid" id="p-value">LM741</p>
+      <p id="p-text"></p>
+      <p class="soft small">Select a part in the drawing.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the same circuit, and every part can be selected. R2 is selected now. R2 and R1 set the gain, because they decide how much of the output goes back to the input.</p>
+    <p>The op-amp compares its two inputs and moves its output until they are almost equal. The other parts supply power, block DC or carry the signal.</p>
+    <p>The pot needs a second look. One end of its track is not connected, so it does not divide the voltage like a normal volume control. It is only a resistor in series with the speaker. More resistance means a quieter speaker.</p>
+    <p class="src">Part values: supplied circuit diagram. The 8 Ω of the speaker is an assumption in the supplied LTspice file.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating principle">
+  <h2>The output must be 101 times the input</h2>
+  <div class="cols c-5-7 s-tap">
+    <div class="chart" id="tap"></div>
+    <div class="say">
+      <p>The op-amp moves its output until its two inputs match.</p>
+      <p>R2 and R1 send back only 1 part in 101. To return 10 mV, the output has to reach 1.01 V.</p>
+      <p class="soft">The supplied results show 1.00 V.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the idea behind the whole circuit. It is called negative feedback. The bar is the output voltage, cut into one hundred and one equal parts. R2 holds one hundred of them. R1 holds only the thin black part at the bottom, and that part goes back to the minus input.</p>
+    <p>The microphone puts ten millivolts on the plus input. The op-amp raises its output until the black part is also ten millivolts. Then the full bar is one point zero one volts. In the supplied results the output is one point zero zero volts. It is slightly lower because the op-amp is not perfect.</p>
+    <p class="src">Hand calculation for an ideal op-amp: 10 mV × 101 = 1.01 V. Supplied results, Baseline row: 1.00 V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Mathematical analysis">
+  <h2>Theory gives a gain of 101, with corners at 16 Hz and 9.9 kHz</h2>
+  <div class="sums">
+    <div class="sum-main"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>G</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mfrac></mrow></math></div><p class="num">101</p><p class="soft">Gain, from R2 = 100 kΩ and R1 = 1 kΩ</p></div>
+    <div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>f</mi><mi>L</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><msub><mi>R</mi><mn>4</mn></msub><msub><mi>C</mi><mn>1</mn></msub></mrow></mfrac></mrow></math></div><p class="num mid">15.9<small>Hz</small></p><p class="soft">Lower corner, from R4 = 100 kΩ and C1 = 0.1 µF</p></div>
+    <div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>f</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mtext>GBW</mtext></mrow><mrow><msub><mi>G</mi><mn>0</mn></msub></mrow></mfrac></mrow></math></div><p class="num mid">9.9<small>kHz</small></p><p class="soft">Upper corner, from an op-amp GBW of 1 MHz</p></div>
+  </div>
+  <aside class="notes">
+    <p>Three short formulas describe the amplifier. The first gives the gain. One plus one hundred divided by one is one hundred and one.</p>
+    <p>The other two give the corner frequencies. A corner is where the gain has fallen by three decibels, to about seventy-one percent. At low frequencies, C1 and R4 weaken the signal below about sixteen hertz.</p>
+    <p>At high frequencies the op-amp itself is the limit. Its gain-bandwidth product is one megahertz. Dividing that by a gain of one hundred and one leaves nine point nine kilohertz. More gain would mean less bandwidth.</p>
+    <p class="src">Hand calculations. The 1 MHz is the setting in the supplied LTspice file. The datasheet gives no bandwidth for this grade of LM741.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Simulation methodology">
+  <h2>The simulated <span class="nb">op-amp</span> is a generic block</h2>
+  <div class="method">
+    <div class="scrollx"><img src="assets/ltspice_schematic.svg" alt="Schematic drawn from the supplied LTspice file: a 10 mV, 1 kHz source replaces the microphone, U1 is a UniversalOpAmp2, and the pot and the 8 ohm speaker are resistors"></div>
+    <div class="facts">
+      <p>Ten tests, with one or two settings changed from the baseline. The generic op-amp has typical LM741 values.</p>
+      <p>All ten were repeated in ngspice, not LTspice, with a rebuilt copy of this block and with the LM741 macromodel.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The project came with a file for LTspice, a program that simulates circuits. A voltage source replaces the microphone, and a resistor of eight ohms replaces the speaker.</p>
+    <p>The op-amp in this file carries the name LM741, but it is a generic block with typical LM741 values typed in. So the supplied results do not come from an LM741 model.</p>
+    <p>To check them, the ten tests were repeated in ngspice, a free simulator. One repeat used a rebuilt copy of the generic block and gave every printed value. Two details of the copy had to be chosen, and seven printed values depend on them. The other repeat used the macromodel, a simplified LM741 published by Texas Instruments.</p>
+    <p class="src">Supplied LTspice file lm741_mic.asc. The results image does not name its program, but its values fit this file.</p>
+  </aside>
+</section>
+
+<section class="slide s-results" data-title="Results">
+  <h2>Two of the ten tests reach a limit and clip</h2>
+  <div class="scrollx">
+    <table>
+      <thead><tr><th>Test</th><th class="r">Input peak</th><th class="r">Freq.</th><th class="r">Pot setting</th><th class="r">Output peak</th><th class="r">Gain</th><th class="r">Speaker peak</th><th class="r">Speaker power</th><th>Result</th></tr></thead>
+      <tbody>
+<tr class="last"><td>Baseline</td><td class="r">10&nbsp;mV</td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r">1.00&nbsp;V</td><td class="r">100.5</td><td class="r">1.60&nbsp;mV</td><td class="r">0.16&nbsp;µW</td><td>Clean</td></tr>
+<tr><td>Quiet</td><td class="r"><strong>1&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r">0.100&nbsp;V</td><td class="r">100.5</td><td class="r">0.16&nbsp;mV</td><td class="r">0.0016&nbsp;µW</td><td>Clean</td></tr>
+<tr><td>Loud</td><td class="r"><strong>50&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r">5.02&nbsp;V</td><td class="r">100.5</td><td class="r">8.02&nbsp;mV</td><td class="r">4.0&nbsp;µW</td><td>Clean</td></tr>
+<tr class="clips last"><td>Overload</td><td class="r"><strong>100&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r">7.94&nbsp;V</td><td class="r">79.4</td><td class="r">12.7&nbsp;mV</td><td class="r">14&nbsp;µW</td><td>Clips at the supply limit, 17% distortion</td></tr>
+<tr><td>Low</td><td class="r">10&nbsp;mV</td><td class="r"><strong>100&nbsp;Hz</strong></td><td class="r">0.5</td><td class="r">1.00&nbsp;V</td><td class="r">99.6</td><td class="r">1.59&nbsp;mV</td><td class="r">0.16&nbsp;µW</td><td>Clean</td></tr>
+<tr><td>High</td><td class="r">10&nbsp;mV</td><td class="r"><strong>10&nbsp;kHz</strong></td><td class="r">0.5</td><td class="r">0.708&nbsp;V</td><td class="r">70.8</td><td class="r">1.13&nbsp;mV</td><td class="r">0.080&nbsp;µW</td><td>Down 3 dB</td></tr>
+<tr class="last"><td>Top&nbsp;of&nbsp;hearing</td><td class="r">10&nbsp;mV</td><td class="r"><strong>20&nbsp;kHz</strong></td><td class="r">0.5</td><td class="r">0.445&nbsp;V</td><td class="r">44.5</td><td class="r">0.71&nbsp;mV</td><td class="r">0.032&nbsp;µW</td><td>Down 7 dB</td></tr>
+<tr><td>Full&nbsp;resistance</td><td class="r">10&nbsp;mV</td><td class="r">1&nbsp;kHz</td><td class="r"><strong>1</strong></td><td class="r">1.00&nbsp;V</td><td class="r">100.5</td><td class="r">0.80&nbsp;mV</td><td class="r">0.040&nbsp;µW</td><td>Clean</td></tr>
+<tr><td>Near&nbsp;zero</td><td class="r">10&nbsp;mV</td><td class="r">1&nbsp;kHz</td><td class="r"><strong>0.01</strong></td><td class="r">1.00&nbsp;V</td><td class="r">100.4</td><td class="r">74.4&nbsp;mV</td><td class="r">350&nbsp;µW</td><td>Clean, 9.3 mA load</td></tr>
+<tr class="clips last"><td>Near&nbsp;zero,&nbsp;loud</td><td class="r"><strong>50&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r"><strong>0.01</strong></td><td class="r">2.70&nbsp;V</td><td class="r">53.9</td><td class="r">200&nbsp;mV</td><td class="r">4,600&nbsp;µW</td><td>Clips at the 25 mA limit, 39% distortion</td></tr>
+      </tbody>
+    </table>
+    <p class="soft small">Bold values changed from the baseline.</p>
+  </div>
+  <aside class="notes">
+    <p>These are the ten supplied results. The first row is the baseline, and the bold values show what changed in each test.</p>
+    <p>At one kilohertz the gain is about one hundred, as long as the output stays below its limits. At ten and twenty kilohertz it drops. The two shaded rows are different. There the output reaches a limit and the top of the wave is cut off. That is called clipping, and it sounds harsh. In the test called Overload the voltage limit acts. In the other it is the current limit of twenty-five milliamps.</p>
+    <p>Look at the speaker column too. The speaker gets millivolts, because the pot takes almost all of the output.</p>
+    <p class="src">Supplied results, all ten rows as printed. Voltages are peak values and the speaker is assumed to be 8 Ω.</p>
+  </aside>
+</section>
+
+<section class="slide s-chart" data-title="Frequency response">
+  <h2>The gain is down 3 dB at 10 kHz</h2>
+  <div class="chart" id="freq"></div>
+  <p class="key"><span><i class="p" style="--c:var(--blue)"></i>Supplied results</span><span><i></i>Hand calculation</span><span><i class="d" style="--c:var(--orange)"></i>LM741 macromodel</span></p>
+  <aside class="notes">
+    <p>This chart shows the gain at every frequency. The blue points are the four supplied values. The black line is the hand calculation and the orange line is the LM741 macromodel. They lie almost on top of each other. The two op-amp models agree within about two percent, so both give nearly the same frequency range.</p>
+    <p>In the middle the gain is flat, close to one hundred. At ten kilohertz it is seventy point eight, which is three decibels less. At twenty kilohertz it is forty-four point five. So the highest sounds that people can hear come out at less than half strength. If you move the mouse over the chart, you can read any point of the black line.</p>
+    <p class="src">Supplied results: 99.6, 100.5, 70.8 and 44.5. Curves: hand calculation, and the repeat simulation with the LM741 macromodel.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Input level and clipping">
+  <h2>Above about 80 mV the output hits its limit</h2>
+  <div class="cols c-8-4">
+    <div class="chart" id="clip"></div>
+    <div class="side">
+      <div class="ctl"><label for="vin">Input peak <output id="vin-out" for="vin"></output></label><input type="range" id="vin" min="1" max="120" step="1" value="100"></div>
+      <div class="choices" id="vin-set" role="group" aria-label="Tested input levels"><button type="button" class="choice" data-v="1">1&nbsp;mV</button><button type="button" class="choice" data-v="10">10&nbsp;mV</button><button type="button" class="choice" data-v="50">50&nbsp;mV</button><button type="button" class="choice" data-v="100">100&nbsp;mV</button></div>
+      <div><p class="num" id="clip-num"></p><p class="state" id="clip-state"></p></div>
+      <p id="clip-why" aria-live="polite"></p>
+      <p class="key" id="clip-sup"></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>I start with one hundred millivolts. The gain asks for ten volts, shown by the dashed line. The supply is plus and minus nine volts, and the simulation file makes the op-amp stop one volt lower, at eight. So the top of the wave is cut flat. A real LM741 may stop a little earlier. Now I move the slider down. Below eighty millivolts the whole wave fits. With the pot at 0.01 the current limit acts first, and only about twenty-seven millivolts stay clean.</p>
+    <p>The black wave is the hand calculation. In the supplied test the output stays at the limit longer, so its distortion is higher, seventeen percent. The blue point is the supplied peak.</p>
+    <p class="src">Hand calculation: limit 8 V, which is the 9 V supply minus the 1 V set in the LTspice file, and largest clean input 79.7 mV at pot setting 0.5 and 1 kHz. Supplied output peaks: 0.100 V, 1.00 V, 5.02 V and 7.94 V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Potentiometer and loading">
+  <h2>The speaker gets 2.5 mW of clean sound at best</h2>
+  <div class="cols c-4-8">
+    <div class="side">
+      <div class="ctl"><label for="pot">Pot setting <output id="pot-out" for="pot"></output></label><input type="range" id="pot" min="100" max="400" step="1" value="200"><p class="ends soft small"><span>louder</span><span>quieter</span></p></div>
+      <div class="choices" id="pot-set" role="group" aria-label="Tested pot settings"><button type="button" class="choice" data-v="0.01">0.01</button><button type="button" class="choice" data-v="0.5">0.5</button><button type="button" class="choice" data-v="1">1</button></div>
+      <div><p class="num" id="pot-num"></p><p class="state">Largest clean power</p></div>
+      <p id="pot-why" aria-live="polite"></p>
+    </div>
+    <div class="s-chart">
+      <div class="chart" id="power"></div>
+      <p class="key"><span><i class="p" style="--c:var(--blue)"></i>Supplied results</span><span><i></i>Hand calculation</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The pot decides how loud the speaker is, and also which limit acts first. With a lot of resistance, very little current flows, so the output reaches its voltage limit of eight volts. With little resistance, the op-amp would need more than twenty-five milliamps, and that is all it can give.</p>
+    <p>Press the button for setting 1, then move the slider to the left and watch the solid line. The clean power goes up and then stays flat at two and a half milliwatts. The speaker is marked about five watts, two thousand times more. The table shows four point six milliwatts in one test, but that wave was clipped, with thirty-nine percent distortion.</p>
+    <p class="src">Hand calculation: 25 mA peak into 8 Ω gives 2.5 mW, and both limits meet at pot setting 0.031. Supplied results: 0.040, 0.16, 350 and 4,600 µW. The 8 Ω is assumed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Technical limitations">
+  <h2>The distortion figures depend on the op-amp model</h2>
+  <div class="cols c-7-5">
+    <div class="s-chart">
+      <div class="chart" id="thd"></div>
+      <p class="key"><span><i class="b" style="--c:var(--blue)"></i>Supplied results</span><span><i class="b" style="--c:var(--orange)"></i>LM741 macromodel</span><span><i class="b" style="--c:var(--ink)"></i>Hand calculation</span></p>
+    </div>
+    <div class="say">
+      <p>An LM741 adds a DC offset at the output: −0.47&nbsp;V in the macromodel, about −0.8&nbsp;V from typical datasheet values, and about −5&nbsp;V at the maximum bias current.</p>
+      <p>The ±9 V supply is below the recommended minimum of ±10&nbsp;V.</p>
+      <p>The project files contain no hardware measurement.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These results have limits of their own. Distortion tells how much of the output is no longer the original tone. For the same two tests we have three different answers. The generic block recovers slowly after clipping, and close to half of its distortion comes from that. So seventeen and thirty-nine percent are not values for a real LM741.</p>
+    <p>A real LM741 also needs a small input current. The circuit amplifies its effect, so the output does not rest at zero. The supply is one volt per side below the recommended minimum. And no hardware measurement came with the project, so all of this still has to be tested on a real circuit.</p>
+    <p class="src">Supplied results: 17% and 39%. Repeat simulation with the LM741 macromodel: 9.8%, 28.3% and −0.47 V. Hand calculation: 9.1%, 21.5% and −0.80 V. Datasheet: TI SNOSC25D.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Conclusion">
+  <h2>It amplifies as designed, but it cannot drive the speaker</h2>
+  <ol class="answers">
+    <li><p class="num"><span data-count="100.5">100.5</span></p><p>times larger at 1 kHz in the supplied results. The resistors give 101.</p></li>
+    <li><p class="num"><span data-count="16">16</span><small>Hz to</small> <span data-count="9.9">9.9</span><small>kHz</small></p><p>pass within 3 dB. Human hearing goes up to about 20&nbsp;kHz.</p></li>
+    <li><p class="num"><span data-count="2.5">2.5</span><small>mW</small></p><p>is the largest clean power into 8&nbsp;Ω. The speaker is marked about 5&nbsp;W.</p></li>
+  </ol>
+  <aside class="notes">
+    <p>Here are the answers to our three questions. Does the gain match the resistors? Yes. The supplied results give one hundred point five, and the resistors give one hundred and one.</p>
+    <p>Which frequencies pass? From about sixteen hertz to nine point nine kilohertz. At twenty kilohertz the output is seven decibels down, so the circuit does not cover the full range of hearing.</p>
+    <p>How much can it deliver? At most two and a half milliwatts of clean sound. For a speaker of five watts, the circuit needs a power stage after the op-amp. So it works as a preamplifier for a small signal. The next step is to build it and measure it.</p>
+    <p class="src">Gain: supplied results, Baseline row. Frequency range and power: hand calculations, with an assumed speaker of 8 Ω.</p>
+  </aside>
+</section>
+
+<section class="slide s-end" data-title="Questions">
+  <h2>Questions?</h2>
+  <div class="jumps">
+    <button type="button" class="choice" data-jump="3">Circuit with all parts</button>
+    <button type="button" class="choice" data-jump="7">Table of the ten tests</button>
+    <button type="button" class="choice" data-jump="9">Input level and clipping</button>
+    <button type="button" class="choice" data-jump="10">Pot setting and speaker power</button>
+  </div>
+  <aside class="notes">
+    <p>Thank you for listening. We are happy to take questions. The four buttons go straight to the slides that help most with an answer. Press the End key to come back here.</p>
+    <p>If someone asks whether the circuit was built, say that the project files contain a diagram, a simulation file and a results table, but no measurement. If someone asks how to improve it, there are three good answers: a power stage for the speaker, two amplifier stages for more bandwidth, and a capacitor in series with R1 to remove most of the DC offset.</p>
+    <p class="src">Improvements: see the report, Discussion of Results, Improvements, with the calculations in Appendix B. The capacitor was also checked with the LM741 macromodel. None was tested on hardware.</p>
+  </aside>
+</section>
+
+</div></main>
+<script src="js/data.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/slides.js"></script>
+</body>
+</html>
