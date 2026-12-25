@@ -13,7 +13,7 @@
   <div class="title-text">
     <h1>LM741 microphone preamplifier</h1>
     <p class="lead">It makes a 10 mV microphone signal 100 times larger. This project asks where that stops being true.</p>
-    <p class="who">[Team member names]<br>[Course name and ID]</p>
+    <p class="who">Tống Khánh Hoàng, EEACIU24041<br>[Course name and ID]</p>
   </div>
   <div class="chart" id="hero"></div>
   <aside class="notes">
@@ -26,9 +26,9 @@
 <section class="slide" data-title="Objective">
   <h2>Three questions about one small amplifier</h2>
   <ol class="asks">
-    <li><p>Does the gain match its resistors?</p><p class="soft">On paper they give a gain of 101.</p></li>
-    <li><p>Which frequencies pass?</p><p class="soft">Human hearing goes from about 20 Hz to 20 kHz.</p></li>
-    <li><p>How much can it deliver to a speaker?</p><p class="soft">The circuit diagram shows a speaker of about 5 W.</p></li>
+    <li><p>Does the gain match its resistors?</p><p class="soft">On paper they give a gain of <span data-count>101</span>.</p></li>
+    <li><p>Which frequencies pass?</p><p class="soft">Human hearing goes from about <span data-count>20&nbsp;Hz</span> to <span data-count>20&nbsp;kHz</span>.</p></li>
+    <li><p>How much can it deliver to a speaker?</p><p class="soft">The circuit diagram shows a speaker of about <span data-count>5&nbsp;W</span>.</p></li>
   </ol>
   <aside class="notes">
     <p>We asked three questions. First, does the gain match the resistors? Gain means how many times larger the output is than the input. Two resistors should set it to one hundred and one.</p>
@@ -96,9 +96,9 @@
 <section class="slide" data-title="Mathematical analysis">
   <h2>Theory gives a gain of 101, with corners at 16 Hz and 9.9 kHz</h2>
   <div class="sums">
-    <div class="sum-main"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>G</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mfrac></mrow></math></div><p class="num">101</p><p class="soft">Gain, from R2 = 100 kΩ and R1 = 1 kΩ</p></div>
-    <div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>f</mi><mi>L</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><msub><mi>R</mi><mn>4</mn></msub><msub><mi>C</mi><mn>1</mn></msub></mrow></mfrac></mrow></math></div><p class="num mid">15.9<small>Hz</small></p><p class="soft">Lower corner, from R4 = 100 kΩ and C1 = 0.1 µF</p></div>
-    <div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>f</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mtext>GBW</mtext></mrow><mrow><msub><mi>G</mi><mn>0</mn></msub></mrow></mfrac></mrow></math></div><p class="num mid">9.9<small>kHz</small></p><p class="soft">Upper corner, from an op-amp GBW of 1 MHz</p></div>
+    <div class="sum-main"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>G</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mfrac></mrow></math></div><p class="num"><span data-count>101</span></p><p class="soft">Gain, from R2 = 100 kΩ and R1 = 1 kΩ</p></div>
+    <div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>f</mi><mi>L</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><msub><mi>R</mi><mn>4</mn></msub><msub><mi>C</mi><mn>1</mn></msub></mrow></mfrac></mrow></math></div><p class="num mid"><span data-count>15.9</span><small>Hz</small></p><p class="soft">Lower corner, from R4 = 100 kΩ and C1 = 0.1 µF</p></div>
+    <div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>f</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mtext>GBW</mtext></mrow><mrow><msub><mi>G</mi><mn>0</mn></msub></mrow></mfrac></mrow></math></div><p class="num mid"><span data-count>9.9</span><small>kHz</small></p><p class="soft">Upper corner, from an op-amp GBW of 1 MHz</p></div>
   </div>
   <aside class="notes">
     <p>Three short formulas describe the amplifier. The first gives the gain. One plus one hundred divided by one is one hundred and one.</p>
@@ -131,16 +131,16 @@
     <table>
       <thead><tr><th>Test</th><th class="r">Input peak</th><th class="r">Freq.</th><th class="r">Pot setting</th><th class="r">Output peak</th><th class="r">Gain</th><th class="r">Speaker peak</th><th class="r">Speaker power</th><th>Result</th></tr></thead>
       <tbody>
-<tr class="last"><td>Baseline</td><td class="r">10&nbsp;mV</td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r">1.00&nbsp;V</td><td class="r">100.5</td><td class="r">1.60&nbsp;mV</td><td class="r">0.16&nbsp;µW</td><td>Clean</td></tr>
-<tr><td>Quiet</td><td class="r"><strong>1&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r">0.100&nbsp;V</td><td class="r">100.5</td><td class="r">0.16&nbsp;mV</td><td class="r">0.0016&nbsp;µW</td><td>Clean</td></tr>
-<tr><td>Loud</td><td class="r"><strong>50&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r">5.02&nbsp;V</td><td class="r">100.5</td><td class="r">8.02&nbsp;mV</td><td class="r">4.0&nbsp;µW</td><td>Clean</td></tr>
-<tr class="clips last"><td>Overload</td><td class="r"><strong>100&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r">7.94&nbsp;V</td><td class="r">79.4</td><td class="r">12.7&nbsp;mV</td><td class="r">14&nbsp;µW</td><td>Clips at the supply limit, 17% distortion</td></tr>
-<tr><td>Low</td><td class="r">10&nbsp;mV</td><td class="r"><strong>100&nbsp;Hz</strong></td><td class="r">0.5</td><td class="r">1.00&nbsp;V</td><td class="r">99.6</td><td class="r">1.59&nbsp;mV</td><td class="r">0.16&nbsp;µW</td><td>Clean</td></tr>
-<tr><td>High</td><td class="r">10&nbsp;mV</td><td class="r"><strong>10&nbsp;kHz</strong></td><td class="r">0.5</td><td class="r">0.708&nbsp;V</td><td class="r">70.8</td><td class="r">1.13&nbsp;mV</td><td class="r">0.080&nbsp;µW</td><td>Down 3 dB</td></tr>
-<tr class="last"><td>Top&nbsp;of&nbsp;hearing</td><td class="r">10&nbsp;mV</td><td class="r"><strong>20&nbsp;kHz</strong></td><td class="r">0.5</td><td class="r">0.445&nbsp;V</td><td class="r">44.5</td><td class="r">0.71&nbsp;mV</td><td class="r">0.032&nbsp;µW</td><td>Down 7 dB</td></tr>
-<tr><td>Full&nbsp;resistance</td><td class="r">10&nbsp;mV</td><td class="r">1&nbsp;kHz</td><td class="r"><strong>1</strong></td><td class="r">1.00&nbsp;V</td><td class="r">100.5</td><td class="r">0.80&nbsp;mV</td><td class="r">0.040&nbsp;µW</td><td>Clean</td></tr>
-<tr><td>Near&nbsp;zero</td><td class="r">10&nbsp;mV</td><td class="r">1&nbsp;kHz</td><td class="r"><strong>0.01</strong></td><td class="r">1.00&nbsp;V</td><td class="r">100.4</td><td class="r">74.4&nbsp;mV</td><td class="r">350&nbsp;µW</td><td>Clean, 9.3 mA load</td></tr>
-<tr class="clips last"><td>Near&nbsp;zero,&nbsp;loud</td><td class="r"><strong>50&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r"><strong>0.01</strong></td><td class="r">2.70&nbsp;V</td><td class="r">53.9</td><td class="r">200&nbsp;mV</td><td class="r">4,600&nbsp;µW</td><td>Clips at the 25 mA limit, 39% distortion</td></tr>
+<tr class="last"><td>Baseline</td><td class="r">10&nbsp;mV</td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r"><span data-count>1.00&nbsp;V</span></td><td class="r"><span data-count>100.5</span></td><td class="r"><span data-count>1.60&nbsp;mV</span></td><td class="r"><span data-count>0.16&nbsp;µW</span></td><td>Clean</td></tr>
+<tr><td>Quiet</td><td class="r"><strong>1&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r"><span data-count>0.100&nbsp;V</span></td><td class="r"><span data-count>100.5</span></td><td class="r"><span data-count>0.16&nbsp;mV</span></td><td class="r"><span data-count>0.0016&nbsp;µW</span></td><td>Clean</td></tr>
+<tr><td>Loud</td><td class="r"><strong>50&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r"><span data-count>5.02&nbsp;V</span></td><td class="r"><span data-count>100.5</span></td><td class="r"><span data-count>8.02&nbsp;mV</span></td><td class="r"><span data-count>4.0&nbsp;µW</span></td><td>Clean</td></tr>
+<tr class="clips last"><td>Overload</td><td class="r"><strong>100&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r">0.5</td><td class="r"><span data-count>7.94&nbsp;V</span></td><td class="r"><span data-count>79.4</span></td><td class="r"><span data-count>12.7&nbsp;mV</span></td><td class="r"><span data-count>14&nbsp;µW</span></td><td>Clips at the supply limit, 17% distortion</td></tr>
+<tr><td>Low</td><td class="r">10&nbsp;mV</td><td class="r"><strong>100&nbsp;Hz</strong></td><td class="r">0.5</td><td class="r"><span data-count>1.00&nbsp;V</span></td><td class="r"><span data-count>99.6</span></td><td class="r"><span data-count>1.59&nbsp;mV</span></td><td class="r"><span data-count>0.16&nbsp;µW</span></td><td>Clean</td></tr>
+<tr><td>High</td><td class="r">10&nbsp;mV</td><td class="r"><strong>10&nbsp;kHz</strong></td><td class="r">0.5</td><td class="r"><span data-count>0.708&nbsp;V</span></td><td class="r"><span data-count>70.8</span></td><td class="r"><span data-count>1.13&nbsp;mV</span></td><td class="r"><span data-count>0.080&nbsp;µW</span></td><td>Down 3 dB</td></tr>
+<tr class="last"><td>Top&nbsp;of&nbsp;hearing</td><td class="r">10&nbsp;mV</td><td class="r"><strong>20&nbsp;kHz</strong></td><td class="r">0.5</td><td class="r"><span data-count>0.445&nbsp;V</span></td><td class="r"><span data-count>44.5</span></td><td class="r"><span data-count>0.71&nbsp;mV</span></td><td class="r"><span data-count>0.032&nbsp;µW</span></td><td>Down 7 dB</td></tr>
+<tr><td>Full&nbsp;resistance</td><td class="r">10&nbsp;mV</td><td class="r">1&nbsp;kHz</td><td class="r"><strong>1</strong></td><td class="r"><span data-count>1.00&nbsp;V</span></td><td class="r"><span data-count>100.5</span></td><td class="r"><span data-count>0.80&nbsp;mV</span></td><td class="r"><span data-count>0.040&nbsp;µW</span></td><td>Clean</td></tr>
+<tr><td>Near&nbsp;zero</td><td class="r">10&nbsp;mV</td><td class="r">1&nbsp;kHz</td><td class="r"><strong>0.01</strong></td><td class="r"><span data-count>1.00&nbsp;V</span></td><td class="r"><span data-count>100.4</span></td><td class="r"><span data-count>74.4&nbsp;mV</span></td><td class="r"><span data-count>350&nbsp;µW</span></td><td>Clean, 9.3 mA load</td></tr>
+<tr class="clips last"><td>Near&nbsp;zero,&nbsp;loud</td><td class="r"><strong>50&nbsp;mV</strong></td><td class="r">1&nbsp;kHz</td><td class="r"><strong>0.01</strong></td><td class="r"><span data-count>2.70&nbsp;V</span></td><td class="r"><span data-count>53.9</span></td><td class="r"><span data-count>200&nbsp;mV</span></td><td class="r"><span data-count>4,600&nbsp;µW</span></td><td>Clips at the 25 mA limit, 39% distortion</td></tr>
       </tbody>
     </table>
     <p class="soft small">Bold values changed from the baseline.</p>
@@ -212,8 +212,8 @@
       <p class="key"><span><i class="b" style="--c:var(--blue)"></i>Supplied results</span><span><i class="b" style="--c:var(--orange)"></i>LM741 macromodel</span><span><i class="b" style="--c:var(--ink)"></i>Hand calculation</span></p>
     </div>
     <div class="say">
-      <p>An LM741 adds a DC offset at the output: −0.47&nbsp;V in the macromodel, about −0.8&nbsp;V from typical datasheet values, and about −5&nbsp;V at the maximum bias current.</p>
-      <p>The ±9 V supply is below the recommended minimum of ±10&nbsp;V.</p>
+      <p>An LM741 adds a DC offset at the output: <span data-count>−0.47&nbsp;V</span> in the macromodel, about <span data-count>−0.8&nbsp;V</span> from typical datasheet values, and about <span data-count>−5&nbsp;V</span> at the maximum bias current.</p>
+      <p>The <span data-count>±9&nbsp;V</span> supply is below the recommended minimum of <span data-count>±10&nbsp;V</span>.</p>
       <p>The project files contain no hardware measurement.</p>
     </div>
   </div>
@@ -227,9 +227,9 @@
 <section class="slide" data-title="Conclusion">
   <h2>It amplifies as designed, but it cannot drive the speaker</h2>
   <ol class="answers">
-    <li><p class="num"><span data-count="100.5">100.5</span></p><p>times larger at 1 kHz in the supplied results. The resistors give 101.</p></li>
-    <li><p class="num"><span data-count="16">16</span><small>Hz to</small> <span data-count="9.9">9.9</span><small>kHz</small></p><p>pass within 3 dB. Human hearing goes up to about 20&nbsp;kHz.</p></li>
-    <li><p class="num"><span data-count="2.5">2.5</span><small>mW</small></p><p>is the largest clean power into 8&nbsp;Ω. The speaker is marked about 5&nbsp;W.</p></li>
+    <li><p class="num"><span data-count>100.5</span></p><p>times larger at 1 kHz in the supplied results. The resistors give 101.</p></li>
+    <li><p class="num"><span data-count>16</span><small>Hz to</small> <span data-count>9.9</span><small>kHz</small></p><p>pass within 3 dB. Human hearing goes up to about 20&nbsp;kHz.</p></li>
+    <li><p class="num"><span data-count>2.5</span><small>mW</small></p><p>is the largest clean power into 8&nbsp;Ω. The speaker is marked about 5&nbsp;W.</p></li>
   </ol>
   <aside class="notes">
     <p>Here are the answers to our three questions. Does the gain match the resistors? Yes. The supplied results give one hundred point five, and the resistors give one hundred and one.</p>
@@ -239,16 +239,10 @@
   </aside>
 </section>
 
-<section class="slide s-end" data-title="Questions">
-  <h2>Questions?</h2>
-  <div class="jumps">
-    <button type="button" class="choice" data-jump="3">Circuit with all parts</button>
-    <button type="button" class="choice" data-jump="7">Table of the ten tests</button>
-    <button type="button" class="choice" data-jump="9">Input level and clipping</button>
-    <button type="button" class="choice" data-jump="10">Pot setting and speaker power</button>
-  </div>
+<section class="slide s-end" data-title="Thank you">
+  <h2 class="words"><span>Thank</span> <span>you</span> <span>so</span> <span>much</span> <span>for</span> <span>listening</span></h2>
   <aside class="notes">
-    <p>Thank you for listening. We are happy to take questions. The four buttons go straight to the slides that help most with an answer. Press the End key to come back here.</p>
+    <p>Thank you so much for listening. We are happy to take questions. Press the S key to open the list of slides and go to the one that helps with an answer. The End key comes back here.</p>
     <p>If someone asks whether the circuit was built, say that the project files contain a diagram, a simulation file and a results table, but no measurement. If someone asks how to improve it, there are three good answers: a power stage for the speaker, two amplifier stages for more bandwidth, and a capacitor in series with R1 to remove most of the DC offset.</p>
     <p class="src">Improvements: see the report, Discussion of Results, Improvements, with the calculations in Appendix B. The capacitor was also checked with the LM741 macromodel. None was tested on hardware.</p>
   </aside>
